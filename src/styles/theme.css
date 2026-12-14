@@ -1,0 +1,160 @@
+/* ── Paper journal design system ──────────────────────────────────────────
+   Warm paper, brown-black ink, one honey accent for actions. Colour comes
+   from memories: the memory tones fill the things a person remembered
+   (scents, places, people) and tint the dot animations.
+   Type: Playfair Display for titles and the words that carry feeling;
+   DM Sans for labels, body and controls.                                    */
+:root {
+  --paper: #F7F2EA;      /* page */
+  --paper-2: #EFE7DA;    /* sunk block: home tiles, inputs, quiet panels */
+  --card: #FCF9F4;       /* raised sheet: bottom sheets, report cards */
+  --line: #E6DCCD;       /* hairline */
+  --line-strong: #D9CBB8;
+  --ink: #2C1F14;        /* titles, body */
+  --ink-2: #6E5D4E;      /* secondary */
+  --ink-3: #9C8878;      /* labels, meta */
+  --ink-4: #C6B6A4;      /* disabled, placeholder */
+  --honey: #C8935A;      /* the one action colour */
+  --honey-soft: rgba(200, 147, 90, 0.14);
+  --wash: rgba(44, 31, 20, 0.05);
+
+  /* memory tones — light fills, with a deeper mark for dots and chart marks */
+  --mem-rose: #F1C2BC;    --mem-rose-mark: #D9877D;
+  --mem-apricot: #F0B98F; --mem-apricot-mark: #DC8F55;
+  --mem-blush: #F3CFC4;   --mem-blush-mark: #E0A08D;
+  --mem-honey: #EEDDA8;   --mem-honey-mark: #CFAE52;
+  --mem-sage: #D9E3BE;    --mem-sage-mark: #9DB27A;
+  --mem-fog: #CBD3E2;     --mem-fog-mark: #8494B4;
+  --mem-lilac: #D8D0E4;   --mem-lilac-mark: #A091BE;
+
+  --font-ui: 'DM Sans', system-ui, sans-serif;
+  --font-voice: 'Playfair Display', Georgia, serif;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-honey: var(--honey);
+  --color-honey-soft: var(--honey-soft);
+  --color-wash: var(--wash);
+  --color-mem-rose: var(--mem-rose);
+  --color-mem-apricot: var(--mem-apricot);
+  --color-mem-blush: var(--mem-blush);
+  --color-mem-honey: var(--mem-honey);
+  --color-mem-sage: var(--mem-sage);
+  --color-mem-fog: var(--mem-fog);
+  --color-mem-lilac: var(--mem-lilac);
+  --font-ui: var(--font-ui);
+  --font-voice: var(--font-voice);
+}
+
+/* Type scale — use these instead of pixel sizes. Serif speaks, sans labels. */
+@layer components {
+  .t-display { font-family: var(--font-voice); font-weight: 400; font-size: 34px; line-height: 40px; letter-spacing: -0.01em; color: var(--ink); }
+  .t-title   { font-family: var(--font-voice); font-weight: 400; font-style: italic; font-size: 22px; line-height: 30px; color: var(--ink); }
+  .t-heading { font-family: var(--font-voice); font-weight: 400; font-size: 18px; line-height: 24px; color: var(--ink); }
+  .t-body    { font-family: var(--font-ui); font-weight: 400; font-size: 14px; line-height: 22px; color: var(--ink-2); }
+  .t-caption { font-family: var(--font-ui); font-weight: 400; font-size: 12px; line-height: 17px; color: var(--ink-3); }
+  .t-label   { font-family: var(--font-ui); font-weight: 500; font-size: 10px; line-height: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .t-voice   { font-family: var(--font-voice); font-weight: 400; font-size: 30px; line-height: 37px; color: var(--ink); }
+  .t-voice-sm { font-family: var(--font-voice); font-weight: 400; font-style: italic; font-size: 19px; line-height: 29px; color: var(--ink); }
+
+  /* buttons: honey for the one action on a screen, quiet outline for the rest */
+  .btn { height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-ui); font-weight: 500; font-size: 14px; }
+  .btn-primary { background: var(--honey); color: #fff; box-shadow: 0 6px 16px rgba(200, 147, 90, 0.22); }
+  .btn-secondary { background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 0.5px var(--line-strong); }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  button { font-family: inherit; color: inherit; }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-ui);
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+
+/* ── Polish ─────────────────────────────────────────── */
+html, body { background: #e6ddd3; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+button, [role="button"], [role="slider"] { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #c8935a; outline-offset: 3px; border-radius: 12px; }
+.phone ::-webkit-scrollbar { width: 0; height: 0; }
+.phone * { scrollbar-width: none; }
+::selection { background: rgba(200,147,90,0.25); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+textarea:focus-visible { outline: none; }
+/* Scroll areas inside the phone don't drag the browser page */
+.phone * { overscroll-behavior: contain; }
+.phone { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.phone textarea, .phone input { user-select: text; -webkit-user-select: text; }
